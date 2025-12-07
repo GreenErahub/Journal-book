@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade Journal</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<nav>
+  <a href="index.html">🏠 Home</a>
+  <a href="analysis.html">📰 Market Analysis</a>
+  <a href="chart.html">📈 Charts</a>
+</nav>
+
+<div class="container">
+<h1>Trade Journal</h1>
+<input type="number" id="startingBalance" placeholder="Enter Starting Balance">
+<button onclick="setBalance()">Set Balance</button>
+<div id="balance">Balance: 0</div>
+
+<h2>Add a Trade</h2>
+<input type="text" id="symbol" placeholder="Symbol (e.g., US100)">
+<select id="type"><option value="Buy">Buy</option><option value="Sell">Sell</option></select>
+<input type="number" id="size" placeholder="Lot Size" step="0.01">
+<input type="number" id="entry" placeholder="Entry Price" step="0.0001">
+<input type="number" id="exit" placeholder="Exit Price" step="0.0001">
+<input type="number" id="stopLoss" placeholder="Stop Loss Pips" step="0.1">
+<input type="number" id="risk" placeholder="Risk % of Balance" step="0.1">
+<textarea id="note" placeholder="Journal notes: strategy, emotions, thoughts"></textarea>
+<button onclick="addTrade()">Add Trade</button>
+
+<div id="summary"></div>
+
+<table id="tradeTable">
+<thead>
+<tr><th>#</th><th>Date</th><th>Symbol</th><th>Type</th><th>Size</th><th>Entry</th><th>Exit</th><th>PnL</th><th>PnL/Pip</th><th>Risk Lot</th><th>Journal</th><th>Action</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<div style="text-align:center; margin:15px 0;">
+<a href="chart.html">📈 View Balance Chart</a>
+</div>
+
+<footer>© 2025 Abdi Najiib Muhamed</footer>
+<script src="script.js"></script>
+</body>
+</html>

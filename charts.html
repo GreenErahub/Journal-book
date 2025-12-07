@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balance Chart</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="journal.html">Journal</a>
+  <a href="analysis.html">Market Analysis</a>
+  <a href="chart.html">Chart</a>
+</nav>
+
+<div class="container">
+  <h1>Balance Chart</h1>
+
+  <div style="text-align:center; margin:10px 0;">
+    <label for="timeFilter">Filter: </label>
+    <select id="timeFilter">
+      <option value="all">All</option>
+      <option value="1week">Last 1 Week</option>
+      <option value="1month">Last 1 Month</option>
+      <option value="custom">Custom Range</option>
+    </select>
+  </div>
+
+  <div id="customRange" style="display:none; text-align:center; margin:10px 0;">
+    <input type="date" id="startDate"> to <input type="date" id="endDate">
+    <button onclick="applyCustomFilter()">Apply</button>
+  </div>
+
+  <canvas id="balanceChart"></canvas>
+</div>
+
+<footer>© 2025 Abdi Najiib Muhamed</footer>
+<script src="script.js"></script>
+</body>
+</html>

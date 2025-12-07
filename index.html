@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdi Trading Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="journal.html">Journal</a>
+  <a href="analysis.html">Market Analysis</a>
+  <a href="chart.html">Chart</a>
+</nav>
+
+<div class="container">
+  <h1>Premium Trade Dashboard</h1>
+
+  <div class="card">
+    <h2>Set Your Starting Balance</h2>
+    <input type="number" id="startingBalance" placeholder="Enter starting balance" step="0.01">
+    <button onclick="saveStartingBalance()">Save Balance</button>
+    <p id="currentBalance" style="text-align:center; margin-top:8px;"></p>
+  </div>
+
+  <div class="card">
+    <h2>Quick Links</h2>
+    <a href="journal.html"><button>📔 Go to Journal</button></a>
+    <a href="analysis.html"><button>📰 Market Analysis</button></a>
+    <a href="chart.html"><button>📊 View Charts</button></a>
+  </div>
+</div>
+
+<footer>© 2025 Abdi Najiib Muhamed</footer>
+
+<script src="script.js"></script>
+<script>
+// Load saved balance on page load
+document.addEventListener("DOMContentLoaded", ()=>{
+  const balance = localStorage.getItem("startingBalance") || 5000;
+  document.getElementById("startingBalance").value = balance;
+  document.getElementById("currentBalance").textContent = "Current Starting Balance: $" + parseFloat(balance).toFixed(2);
+});
+
+// Save starting balance
+function saveStartingBalance(){
+  const val = parseFloat(document.getElementById("startingBalance").value);
+  if(isNaN(val) || val <=0){ alert("Enter a valid balance"); return; }
+  localStorage.setItem("startingBalance", val);
+  document.getElementById("currentBalance").textContent = "Current Starting Balance: $" + val.toFixed(2);
+  alert("Starting balance saved! Open the chart page to see it in action.");
+}
+</script>
+</body>
+</html>
